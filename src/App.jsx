@@ -71,7 +71,7 @@ export default function App() {
   );
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#060606] font-sans text-[#EDE8E0]">
+    <div className="min-h-screen overflow-x-clip bg-black font-sans text-white">
       <Navbar />
       <main>
         <HeroCanvas sectionRef={heroSectionRef} />

@@ -24,7 +24,7 @@ const SYSTEMS = [
     unit: 'kW',
     statLabel: 'Peak Hub Output',
     image: '/frames/frame-0075.jpg',
-    aura: 'rgba(20, 89, 60, 0.34)',
+    aura: 'rgba(255, 255, 255, 0.08)',
     caption:
       'Rear hub electric drive delivering instant, zero-lag torque across four distinct ride modes.',
     dials: [
@@ -41,7 +41,7 @@ const SYSTEMS = [
     unit: 'km',
     statLabel: 'Certified IDC Range',
     image: '/frames/frame-0144.jpg',
-    aura: 'rgba(237, 232, 224, 0.16)',
+    aura: 'rgba(255, 255, 255, 0.1)',
     caption:
       'Floorboard-mounted lithium-ion pack sealed to IP67 for a low, balanced centre of gravity.',
     dials: [
@@ -57,8 +57,8 @@ const SYSTEMS = [
     stat: '220',
     unit: 'mm',
     statLabel: 'Ventilated Front Disc',
-    image: '/frames/frame-0192.jpg',
-    aura: 'rgba(15, 76, 117, 0.36)',
+    image: '/frames/frame-0190.jpg',
+    aura: 'rgba(255, 255, 255, 0.08)',
     caption:
       'Tubular hybrid frame, hydraulic telescopic forks and twin gas-charged rear dampers.',
     dials: [
@@ -74,8 +74,8 @@ const SYSTEMS = [
     stat: '7"',
     unit: 'TFT',
     statLabel: 'MoveOS Touch Cluster',
-    image: '/frames/frame-0098.jpg',
-    aura: 'rgba(201, 160, 92, 0.28)',
+    image: '/frames/frame-0010.jpg',
+    aura: 'rgba(255, 255, 255, 0.1)',
     caption:
       'High-contrast capacitive display, proximity unlock and signature twin-beam LED optics.',
     dials: [
@@ -129,14 +129,14 @@ export default function SpecsSection() {
   return (
     <section
       id="specs"
-      className="relative overflow-hidden bg-[#060606] py-20 md:py-28"
+      className="relative overflow-hidden bg-black py-20 md:py-28"
     >
       {/* Dynamic Ambient Aura synced to selected system */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-all duration-700"
         style={{
-          background: `radial-gradient(50% 48% at 26% 58%, ${activeSystem.aura}, rgba(201, 160, 92, 0.04) 55%, transparent 78%)`,
+          background: `radial-gradient(50% 48% at 26% 58%, ${activeSystem.aura}, rgba(255, 255, 255, 0.02) 55%, transparent 78%)`,
         }}
       />
 
@@ -152,18 +152,18 @@ export default function SpecsSection() {
           <div className="inline-flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="h-[1px] w-8 bg-gradient-to-r from-transparent to-gold-400/80"
+              className="h-[1px] w-8 bg-gradient-to-r from-transparent to-white/75"
             />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-300">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-neutral-300">
               02 · Technical Specifications
             </span>
             <span
               aria-hidden="true"
-              className="h-[1px] w-8 bg-gradient-to-l from-transparent to-gold-400/80"
+              className="h-[1px] w-8 bg-gradient-to-l from-transparent to-white/75"
             />
           </div>
 
-          <h2 className="mt-4 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-[#FDFBF7]">
+          <h2 className="mt-4 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-white">
             Measured <span className="gradient-text">engineering.</span>
           </h2>
 
@@ -189,40 +189,37 @@ export default function SpecsSection() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => select(idx)}
-                className={`group relative overflow-hidden rounded-2xl border p-3.5 text-left transition-all duration-500 ease-editorial sm:p-5 ${
-                  isActive
-                    ? 'border-gold-400/60 bg-gradient-to-b from-gold-400/[0.14] via-white/[0.03] to-transparent shadow-glow-soft'
+                className={`group relative overflow-hidden rounded-2xl border p-3.5 text-left transition-all duration-500 ease-editorial sm:p-5 ${isActive
+                    ? 'border-white/60 bg-gradient-to-b from-white/[0.12] via-white/[0.03] to-transparent shadow-glow-soft'
                     : 'border-white/[0.08] bg-white/[0.025] hover:border-white/25 hover:bg-white/[0.05]'
-                }`}
+                  }`}
               >
                 {isActive && !prefersReducedMotion && (
                   <motion.span
                     layoutId="specs-grid-topbar"
                     transition={{ duration: 0.4, ease: EDITORIAL_EASE }}
-                    className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500"
+                    className="absolute inset-x-0 top-0 h-[2px] bg-white"
                   />
                 )}
 
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`grid h-9 w-9 place-items-center rounded-xl border transition-colors duration-300 ${
-                      isActive
-                        ? 'border-gold-400 bg-gold-400 text-[#12100B]'
-                        : 'border-white/10 bg-white/[0.04] text-gold-300 group-hover:border-gold-400/40'
-                    }`}
+                    className={`grid h-9 w-9 place-items-center rounded-xl border transition-colors duration-300 ${isActive
+                        ? 'border-white bg-white text-black'
+                        : 'border-white/15 bg-white/[0.04] text-neutral-300 group-hover:border-white/40 group-hover:text-white'
+                      }`}
                   >
                     <Icon size={16} strokeWidth={1.9} />
                   </span>
                   <span
-                    className={`text-[10px] font-semibold tabular-nums tracking-[0.2em] ${
-                      isActive ? 'text-gold-300' : 'text-white/30'
-                    }`}
+                    className={`text-[10px] font-semibold tabular-nums tracking-[0.2em] ${isActive ? 'text-white' : 'text-white/30'
+                      }`}
                   >
                     0{idx + 1}
                   </span>
                 </div>
 
-                <p className="mt-4 font-display text-base font-semibold text-[#FDFBF7] sm:text-lg">
+                <p className="mt-4 font-display text-base font-semibold text-white sm:text-lg">
                   {system.shortName}
                 </p>
                 <p className="mt-0.5 text-[12px] font-medium tabular-nums text-white/50">
@@ -237,10 +234,10 @@ export default function SpecsSection() {
         <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
           {/* LEFT SIDE: Uncropped Studio Showcase */}
           <div className="lg:col-span-6">
-            <div className="card flex h-full flex-col justify-between overflow-hidden bg-[#060606]">
+            <div className="card flex h-full flex-col justify-between overflow-hidden bg-black">
               {/* Top Studio Header Bar */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-3.5 sm:px-6 sm:py-4">
-                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white">
                   <ActiveIcon size={14} />
                   <span>
                     0{activeIndex + 1} · {activeSystem.shortName}
@@ -252,7 +249,7 @@ export default function SpecsSection() {
               </div>
 
               {/* Flex-1 Seamless Uncropped 16:9 Scooter Viewport */}
-              <div className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-[#060606] sm:min-h-[340px]">
+              <div className="relative flex min-h-[260px] flex-1 items-center justify-center overflow-hidden bg-black sm:min-h-[340px]">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 transition-all duration-700"
@@ -297,7 +294,7 @@ export default function SpecsSection() {
                     initial={{ left: '-12%', opacity: 0 }}
                     animate={{ left: '108%', opacity: [0, 0.7, 0] }}
                     transition={{ duration: 0.9, ease: EDITORIAL_EASE }}
-                    className="pointer-events-none absolute inset-y-0 z-10 w-24 bg-gradient-to-r from-transparent via-gold-200/20 to-transparent"
+                    className="pointer-events-none absolute inset-y-0 z-10 w-24 bg-gradient-to-r from-transparent via-white/15 to-transparent"
                   />
                 )}
               </div>
@@ -305,7 +302,7 @@ export default function SpecsSection() {
               {/* Bottom Studio Controls Bar */}
               <div className="flex items-center justify-between gap-3 border-t border-white/[0.08] px-4 py-3.5 sm:px-6 sm:py-4">
                 <p className="min-w-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/55 sm:tracking-[0.16em]">
-                  <span className="text-gold-300">
+                  <span className="text-white">
                     {activeSystem.stat} {activeSystem.unit}
                   </span>{' '}
                   · {activeSystem.statLabel}
@@ -316,7 +313,7 @@ export default function SpecsSection() {
                     type="button"
                     aria-label="Previous system"
                     onClick={() => select(activeIndex - 1)}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-white/[0.03] text-white/75 transition-colors hover:border-gold-400/60 hover:text-gold-300"
+                    className="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-white/[0.03] text-white/75 transition-colors hover:border-white/70 hover:text-white"
                   >
                     <ChevronLeft size={15} />
                   </button>
@@ -324,7 +321,7 @@ export default function SpecsSection() {
                     type="button"
                     aria-label="Next system"
                     onClick={() => select(activeIndex + 1)}
-                    className="grid h-8 w-8 place-items-center rounded-full border border-white/15 bg-white/[0.03] text-white/75 transition-colors hover:border-gold-400/60 hover:text-gold-300"
+                    className="grid h-8 w-8 place-items-center rounded-full border border-white/20 bg-white/[0.03] text-white/75 transition-colors hover:border-white/70 hover:text-white"
                   >
                     <ChevronRight size={15} />
                   </button>
@@ -347,10 +344,10 @@ export default function SpecsSection() {
                 <div>
                   <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/10 pb-4">
                     <div>
-                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-400">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-neutral-400">
                         System 0{activeIndex + 1} · {activeSystem.shortName}
                       </p>
-                      <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.025em] text-[#FDFBF7]">
+                      <h3 className="mt-1 font-display text-2xl font-semibold tracking-[-0.025em] text-white">
                         {activeGroup.category}
                       </h3>
                     </div>
@@ -394,12 +391,12 @@ export default function SpecsSection() {
                           delay: 0.08 + idx * 0.05,
                           ease: EDITORIAL_EASE,
                         }}
-                        className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5 transition-colors duration-300 hover:border-gold-400/35 hover:bg-white/[0.04]"
+                        className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-3.5 transition-colors duration-300 hover:border-white/35 hover:bg-white/[0.05]"
                       >
                         <dt className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/45">
                           {item.label}
                         </dt>
-                        <dd className="mt-1 font-display text-[14px] font-semibold leading-snug text-[#FDFBF7]">
+                        <dd className="mt-1 font-display text-[14px] font-semibold leading-snug text-white">
                           {item.value}
                         </dd>
                       </motion.div>
@@ -414,7 +411,7 @@ export default function SpecsSection() {
                   <a
                     href="/contact"
                     onClick={(e) => navigateToSection('contact', e)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-300 transition-colors hover:text-gold-200"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-neutral-300"
                   >
                     <span>Book Studio Walkthrough</span>
                     <ArrowUpRight size={13} strokeWidth={2.2} />

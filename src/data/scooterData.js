@@ -1,4 +1,4 @@
-export const TOTAL_FRAMES = 192;
+export const TOTAL_FRAMES = 190;
 
 export function getFrameUrl(index) {
   const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, Math.round(index)));
@@ -20,7 +20,7 @@ export const HERO_CHAPTERS = [
     numeral: '01',
     edition: 'Crimson Red',
     range: [0.0, 0.24],
-    anchorProgress: 0.08,
+    anchorProgress: 0.1,
     alignment: 'center',
     eyebrow: 'EDITION 01 · CRIMSON RED',
     headline: 'OLA Electric.',
@@ -32,8 +32,8 @@ export const HERO_CHAPTERS = [
     id: 'emerald',
     numeral: '02',
     edition: 'Emerald Green',
-    range: [0.26, 0.49],
-    anchorProgress: 0.38,
+    range: [0.25, 0.45],
+    anchorProgress: 0.36,
     alignment: 'left',
     eyebrow: 'EDITION 02 · EMERALD GREEN',
     headline: 'Pure electric architecture.',
@@ -45,8 +45,8 @@ export const HERO_CHAPTERS = [
     id: 'pearl',
     numeral: '03',
     edition: 'Pearl White',
-    range: [0.51, 0.74],
-    anchorProgress: 0.62,
+    range: [0.46, 0.82],
+    anchorProgress: 0.65,
     alignment: 'right',
     eyebrow: 'EDITION 03 · PEARL WHITE',
     headline: 'Precision in every silhouette.',
@@ -58,8 +58,8 @@ export const HERO_CHAPTERS = [
     id: 'ocean',
     numeral: '04',
     edition: 'Deep Ocean Blue',
-    range: [0.76, 1.0],
-    anchorProgress: 0.9,
+    range: [0.83, 1.0],
+    anchorProgress: 0.92,
     alignment: 'bottom',
     eyebrow: 'EDITION 04 · DEEP OCEAN BLUE',
     headline: 'Four finishes. One electric flagship.',
@@ -75,7 +75,7 @@ export const MACRO_VIEWS = [
     title: 'Twin-Beam LED Signature',
     specHighlight: 'All-LED Projector + Flush DRL',
     caption: 'Sharp daytime running light blades integrated flush into the aerodynamic front shield.',
-    image: '/frames/frame-0098.jpg',
+    image: '/frames/frame-0096.jpg',
     objectPosition: '50% 36%',
     transformOrigin: '50% 36%',
     zoomScale: 1.45,
@@ -112,7 +112,7 @@ export const PLATFORM_PERSPECTIVES = [
     spec: 'All-LED Projector · Flush Daytime Blades',
     description:
       'Dual sharp LED blades are recessed cleanly inside the sculpted front apron, casting an unmistakable light signature across twilight streets.',
-    image: '/frames/frame-0098.jpg',
+    image: '/frames/frame-0096.jpg',
     objectPosition: '50% 35%',
   },
   {
@@ -201,11 +201,11 @@ export const EDITIONS = [
     swatch: '#9B1C24',
     summary: 'Deep metallic carmine lacquer that catches warm studio rim light along the front fairing crease.',
     frame: '/frames/frame-0001.jpg',
-    anchorProgress: 0.08,
+    anchorProgress: 0.1,
     specs: [
       { label: 'Finish', value: 'Multi-coat Gloss Crimson' },
       { label: 'Contrast Trim', value: 'Satin Obsidian Floorboard' },
-      { label: 'Sequence Range', value: 'Frames 0001 – 0049' },
+      { label: 'Sequence Range', value: 'Frames 0001 – 0048' },
     ],
   },
   {
@@ -216,11 +216,11 @@ export const EDITIONS = [
     swatch: '#14593C',
     summary: 'British-racing-inspired deep emerald paired with brushed silver swingarm accents and charcoal saddle.',
     frame: '/frames/frame-0075.jpg',
-    anchorProgress: 0.38,
+    anchorProgress: 0.36,
     specs: [
       { label: 'Finish', value: 'Metallic British Emerald' },
       { label: 'Contrast Trim', value: 'Brushed Alloy Swingarm' },
-      { label: 'Sequence Range', value: 'Frames 0050 – 0096' },
+      { label: 'Sequence Range', value: 'Frames 0049 – 0087' },
     ],
   },
   {
@@ -231,11 +231,11 @@ export const EDITIONS = [
     swatch: '#E8E6E0',
     summary: 'Architectural porcelain pearl emphasizing the razor-sharp crease lines and pure negative space.',
     frame: '/frames/frame-0128.jpg',
-    anchorProgress: 0.62,
+    anchorProgress: 0.65,
     specs: [
       { label: 'Finish', value: 'Mineral Satin Pearl' },
       { label: 'Contrast Trim', value: 'Graphite Saddle & Grab Rail' },
-      { label: 'Sequence Range', value: 'Frames 0097 – 0144' },
+      { label: 'Sequence Range', value: 'Frames 0088 – 0158' },
     ],
   },
   {
@@ -245,12 +245,12 @@ export const EDITIONS = [
     code: 'LACQUER · OB-04',
     swatch: '#0F4C75',
     summary: 'Nocturnal cobalt-teal pigment engineered to shift from midnight indigo to electric cyan under direct light.',
-    frame: '/frames/frame-0192.jpg',
-    anchorProgress: 0.9,
+    frame: '/frames/frame-0190.jpg',
+    anchorProgress: 0.92,
     specs: [
       { label: 'Finish', value: 'Deep Metallic Cobalt' },
       { label: 'Contrast Trim', value: 'Machined Alloy Wheel Lip' },
-      { label: 'Sequence Range', value: 'Frames 0145 – 0192' },
+      { label: 'Sequence Range', value: 'Frames 0159 – 0190' },
     ],
   },
 ];

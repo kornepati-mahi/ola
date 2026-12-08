@@ -42,7 +42,7 @@ async function decodeFrame(url) {
 }
 
 function enqueueInitialOrder() {
-  const keySet = new Set([0, 49, 96, 144, TOTAL_FRAMES - 1]);
+  const keySet = new Set([0, 48, 87, 158, TOTAL_FRAMES - 1]);
   for (let i = KEYFRAME_STRIDE; i < TOTAL_FRAMES; i += KEYFRAME_STRIDE) {
     keySet.add(i);
   }

@@ -50,12 +50,12 @@ function ChapterOverlay({ chapter, scrollYProgress }) {
       >
         <span className="eyebrow">{chapter.eyebrow}</span>
 
-        <h1 className="mt-4 font-display text-[clamp(1.9rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-[#FDFBF7] drop-shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
+        <h1 className="mt-4 font-display text-[clamp(1.9rem,5vw,4rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-white drop-shadow-[0_10px_30px_rgba(0,0,0,0.65)]">
           {chapter.headline}
         </h1>
 
         {chapter.subheadline && (
-          <p className="mt-3 font-display text-[clamp(1rem,2vw,1.4rem)] font-normal text-gold-200/90">
+          <p className="mt-3 font-display text-[clamp(1rem,2vw,1.4rem)] font-normal text-neutral-300">
             {chapter.subheadline}
           </p>
         )}
@@ -110,7 +110,7 @@ export default function HeroCanvas({ sectionRef }) {
       const imgW = frame.width || 1920;
       const imgH = frame.height || 1080;
 
-      ctx.fillStyle = '#060606';
+      ctx.fillStyle = '#000000';
       ctx.fillRect(0, 0, width, height);
 
       const canvasAspect = width / height;
@@ -144,8 +144,8 @@ export default function HeroCanvas({ sectionRef }) {
       if (canvasAspect < 1.05) {
         const bottomStart = offsetY + drawH * 0.7;
         const bottomFeather = ctx.createLinearGradient(0, bottomStart, 0, offsetY + drawH + 4);
-        bottomFeather.addColorStop(0, 'rgba(6, 6, 6, 0)');
-        bottomFeather.addColorStop(1, 'rgba(6, 6, 6, 1)');
+        bottomFeather.addColorStop(0, 'rgba(0, 0, 0, 0)');
+        bottomFeather.addColorStop(1, 'rgba(0, 0, 0, 1)');
         ctx.fillStyle = bottomFeather;
         ctx.fillRect(0, bottomStart, width, drawH * 0.3 + 8);
       }
@@ -206,21 +206,21 @@ export default function HeroCanvas({ sectionRef }) {
       <section
         id="home"
         ref={sectionRef}
-        className="relative flex min-h-screen w-full flex-col bg-[#060606] pt-[72px]"
+        className="relative flex min-h-screen w-full flex-col bg-black pt-[72px]"
       >
         <div className="relative flex flex-1 w-full items-end justify-center overflow-hidden pb-16">
           <img
-            src="/frames/frame-0192.jpg"
+            src="/frames/frame-0190.jpg"
             alt="OLA Electric Flagship Scooter in Deep Ocean Blue"
             className="absolute inset-0 h-full w-full object-cover object-[50%_15%]"
           />
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060606] via-[#060606]/35 to-[#060606]/50" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/35 to-black/50" />
           <div className="relative z-10 max-w-2xl px-6 text-center">
             <span className="eyebrow justify-center">OLA Electric · Studio Edition</span>
-            <h1 className="mt-4 font-display text-5xl font-semibold tracking-[-0.035em] text-[#FDFBF7] sm:text-6xl">
+            <h1 className="mt-4 font-display text-5xl font-semibold tracking-[-0.035em] text-white sm:text-6xl">
               OLA Electric.
             </h1>
-            <p className="mt-3 font-display text-xl text-gold-200/90">
+            <p className="mt-3 font-display text-xl text-neutral-300">
               Silence, sculpted in motion.
             </p>
           </div>
@@ -233,26 +233,26 @@ export default function HeroCanvas({ sectionRef }) {
     <section
       id="home"
       ref={sectionRef}
-      className="relative h-[380vh] w-full bg-[#060606]"
+      className="relative h-[380vh] w-full bg-black"
     >
       {/* Keep sticky hero stage aligned flush below fixed 72px header with zero gap */}
-      <div className="sticky top-0 h-[100dvh] min-h-[540px] w-full overflow-hidden bg-[#060606] pt-[72px] sm:h-screen">
-        <div ref={stageRef} className="relative h-full w-full overflow-hidden bg-[#060606]">
+      <div className="sticky top-0 h-[100dvh] min-h-[540px] w-full overflow-hidden bg-black pt-[72px] sm:h-screen">
+        <div ref={stageRef} className="relative h-full w-full overflow-hidden bg-black">
           {/* Initial progressive loader veil */}
           <div
-            className={`pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-5 bg-[#060606] transition-opacity duration-700 ${firstFrameReady ? 'opacity-0' : 'opacity-100'
+            className={`pointer-events-none absolute inset-0 z-30 flex flex-col items-center justify-center gap-5 bg-black transition-opacity duration-700 ${firstFrameReady ? 'opacity-0' : 'opacity-100'
               }`}
           >
-            <span className="font-display text-3xl font-bold tracking-[0.18em] text-[#FDFBF7]">
+            <span className="font-display text-3xl font-bold tracking-[0.18em] text-white">
               OLA
             </span>
-            <div className="h-[3px] w-48 overflow-hidden rounded-full bg-white/10">
+            <div className="h-[3px] w-48 overflow-hidden rounded-full bg-white/15">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-gold-300 to-gold-500 transition-all duration-300"
+                className="h-full rounded-full bg-white transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>
-            <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/45">
+            <span className="text-[11px] font-medium uppercase tracking-[0.22em] text-white/50">
               Preparing studio frames · {progress}%
             </span>
           </div>
@@ -265,13 +265,13 @@ export default function HeroCanvas({ sectionRef }) {
           />
 
           {/* Lower Readability Scrim */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-60 bg-gradient-to-t from-[#060606] via-[#060606]/80 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-60 bg-gradient-to-t from-black via-black/80 to-transparent" />
 
           {/* Subtle background buffer progress indicator */}
           {!isFullyLoaded && firstFrameReady && (
-            <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-[1px] bg-[#EDE8E0]/10">
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 z-30 h-[1px] bg-white/10">
               <div
-                className="h-full bg-[#C9A05C]/70 transition-all duration-300"
+                className="h-full bg-white/70 transition-all duration-300"
                 style={{ width: `${progress}%` }}
               />
             </div>

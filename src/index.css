@@ -8,8 +8,8 @@
   }
 
   html {
-    background-color: #060606;
-    color: #ede8e0;
+    background-color: #000000;
+    color: #ffffff;
     font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     overflow-x: clip;
@@ -25,8 +25,8 @@
   }
 
   body {
-    background-color: #060606;
-    color: rgba(237, 232, 224, 0.92);
+    background-color: #000000;
+    color: rgba(255, 255, 255, 0.92);
     overflow-x: clip;
   }
 
@@ -41,12 +41,12 @@
   }
 
   ::selection {
-    background: rgba(201, 160, 92, 0.35);
-    color: #fdfbf7;
+    background: rgba(255, 255, 255, 0.28);
+    color: #ffffff;
   }
 
   :focus-visible {
-    outline: 2px solid rgba(201, 160, 92, 0.85);
+    outline: 2px solid rgba(255, 255, 255, 0.85);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -66,21 +66,21 @@
   }
 
   .eyebrow {
-    @apply inline-flex max-w-full flex-wrap items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.18em] text-gold-400 sm:gap-2.5 sm:text-[11px] sm:tracking-[0.24em];
+    @apply inline-flex max-w-full flex-wrap items-center gap-2 text-[10.5px] font-medium uppercase tracking-[0.18em] text-neutral-300 sm:gap-2.5 sm:text-[11px] sm:tracking-[0.24em];
   }
 
   .eyebrow::before {
     content: '';
-    @apply inline-block h-[1px] w-5 shrink-0 bg-gradient-to-r from-gold-400/80 to-transparent sm:w-8;
+    @apply inline-block h-[1px] w-5 shrink-0 bg-gradient-to-r from-white/75 to-transparent sm:w-8;
   }
 
   .section-title {
-    @apply font-display font-semibold leading-[1.05] tracking-[-0.03em] text-[#FDFBF7];
+    @apply font-display font-semibold leading-[1.05] tracking-[-0.03em] text-white;
     font-size: clamp(2rem, 4.5vw, 3.5rem);
   }
 
   .gradient-text {
-    background: linear-gradient(115deg, #fdfbf7 12%, #e4c988 48%, #c9a05c 72%, #fdfbf7 100%);
+    background: linear-gradient(115deg, #ffffff 15%, #d4d4d8 52%, #71717a 82%, #ffffff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -92,41 +92,41 @@
   }
 
   .btn-primary {
-    @apply btn bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-[#12100B] shadow-glow-soft hover:-translate-y-0.5 hover:shadow-glow-gold;
+    @apply btn bg-white text-black shadow-glow-soft hover:-translate-y-0.5 hover:bg-neutral-200 hover:shadow-glow-white;
   }
 
   .btn-ghost {
-    @apply btn border border-white/15 bg-white/[0.03] text-[#EDE8E0] backdrop-blur-md hover:border-gold-400/70 hover:bg-gold-400/10 hover:text-gold-200;
+    @apply btn border border-white/20 bg-white/[0.04] text-white backdrop-blur-md hover:border-white/70 hover:bg-white/10 hover:text-white;
   }
 
   .link-underline {
-    @apply relative inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-400 transition-colors duration-500 after:absolute after:-bottom-1.5 after:left-0 after:h-[1px] after:w-0 after:bg-gold-300 after:transition-all after:duration-500 after:ease-editorial hover:text-gold-200 hover:after:w-full;
+    @apply relative inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-neutral-200 transition-colors duration-500 after:absolute after:-bottom-1.5 after:left-0 after:h-[1px] after:w-0 after:bg-white after:transition-all after:duration-500 after:ease-editorial hover:text-white hover:after:w-full;
   }
 
   /* ---------- Surfaces ---------- */
   .card {
-    @apply relative rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-white/[0.015] shadow-card backdrop-blur-sm transition-all duration-500 ease-editorial;
+    @apply relative rounded-2xl border border-white/[0.1] bg-gradient-to-b from-white/[0.05] to-white/[0.015] shadow-card backdrop-blur-sm transition-all duration-500 ease-editorial;
   }
 
   .card-hover {
-    @apply hover:-translate-y-1.5 hover:border-gold-400/40 hover:shadow-card-hover;
+    @apply hover:-translate-y-1.5 hover:border-white/40 hover:shadow-card-hover;
   }
 
   .glass {
-    @apply border border-white/10 bg-[#0B0B0C]/80 backdrop-blur-xl;
+    @apply border border-white/15 bg-black/85 backdrop-blur-xl;
   }
 
   .hairline-rule {
-    border-color: rgba(237, 232, 224, 0.12);
+    border-color: rgba(255, 255, 255, 0.14);
   }
 
   .gold-rule {
-    border-color: rgba(201, 160, 92, 0.35);
+    border-color: rgba(255, 255, 255, 0.35);
   }
 
   /* ---------- Form fields ---------- */
   .field {
-    @apply w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 text-[15px] text-[#FDFBF7] placeholder:text-white/30 transition-all duration-300 focus:border-gold-400/70 focus:bg-white/[0.06] focus:outline-none focus:ring-4 focus:ring-gold-400/10;
+    @apply w-full rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3.5 text-[15px] text-white placeholder:text-white/35 transition-all duration-300 focus:border-white/75 focus:bg-white/[0.07] focus:outline-none focus:ring-4 focus:ring-white/10;
   }
 
   .field-label {
@@ -136,7 +136,7 @@
   .field-select {
     appearance: none;
     padding-right: 2.75rem;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23C9A05C' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 5.5l4 4 4-4'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 5.5l4 4 4-4'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 1rem center;
   }
@@ -153,8 +153,8 @@
 
   .ambient-glow {
     background:
-      radial-gradient(60% 50% at 15% 0%, rgba(201, 160, 92, 0.14), transparent 65%),
-      radial-gradient(50% 45% at 90% 30%, rgba(120, 160, 255, 0.07), transparent 70%);
+      radial-gradient(60% 50% at 15% 0%, rgba(255, 255, 255, 0.08), transparent 65%),
+      radial-gradient(50% 45% at 90% 30%, rgba(255, 255, 255, 0.04), transparent 70%);
   }
 }
 
@@ -164,16 +164,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #060606;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(201, 160, 92, 0.35);
+  background: rgba(255, 255, 255, 0.28);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(201, 160, 92, 0.65);
+  background: rgba(255, 255, 255, 0.55);
 }
 
 /* Custom Range Slider for EV Savings Calculator */
@@ -191,9 +191,9 @@
   width: 24px;
   height: 24px;
   border-radius: 9999px;
-  background: #fdfbf7;
-  border: 2.5px solid #d9b368;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  background: #ffffff;
+  border: 2.5px solid #000000;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
   cursor: pointer;
   transition: transform 0.2s ease;
 }
@@ -206,8 +206,8 @@
   width: 24px;
   height: 24px;
   border-radius: 9999px;
-  background: #fdfbf7;
-  border: 2.5px solid #d9b368;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  background: #ffffff;
+  border: 2.5px solid #000000;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.75);
   cursor: pointer;
 }

@@ -90,15 +90,15 @@ export default function SavingsCalculatorSection() {
   return (
     <section
       id="savings"
-      className="relative overflow-hidden bg-[#060606] py-24 md:py-32"
+      className="relative overflow-hidden bg-black py-24 md:py-32"
     >
-      {/* Dynamic Atmospheric Glow */}
+      {/* Dynamic Monochrome Atmospheric Glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(48% 50% at 72% 52%, rgba(16, 185, 129, 0.11), transparent 74%), radial-gradient(45% 45% at 22% 45%, rgba(201, 160, 92, 0.1), transparent 72%)',
+            'radial-gradient(48% 50% at 72% 52%, rgba(255, 255, 255, 0.07), transparent 74%), radial-gradient(45% 45% at 22% 45%, rgba(255, 255, 255, 0.05), transparent 72%)',
         }}
       />
 
@@ -114,18 +114,18 @@ export default function SavingsCalculatorSection() {
           <div className="inline-flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="h-[1px] w-8 bg-gradient-to-r from-transparent to-gold-400/80"
+              className="h-[1px] w-8 bg-gradient-to-r from-transparent to-white/75"
             />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-300">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-neutral-300">
               EV vs Petrol Ownership
             </span>
             <span
               aria-hidden="true"
-              className="h-[1px] w-8 bg-gradient-to-l from-transparent to-gold-400/80"
+              className="h-[1px] w-8 bg-gradient-to-l from-transparent to-white/75"
             />
           </div>
 
-          <h2 className="mt-4 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-[#FDFBF7]">
+          <h2 className="mt-4 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-white">
             Buying an EV is{' '}
             <span className="gradient-text">money in the bank.</span>
           </h2>
@@ -149,7 +149,7 @@ export default function SavingsCalculatorSection() {
             <div>
               {/* Horizon Toggle (1Y / 3Y / 5Y) */}
               <div className="flex flex-wrap items-center justify-between gap-2.5">
-                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-gold-300">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-300">
                   <Sparkles size={12} />
                   Savings Horizon
                 </span>
@@ -157,7 +157,7 @@ export default function SavingsCalculatorSection() {
                 <div
                   role="tablist"
                   aria-label="Ownership duration"
-                  className="inline-flex rounded-full border border-white/10 bg-white/[0.03] p-1"
+                  className="inline-flex rounded-full border border-white/15 bg-white/[0.03] p-1"
                 >
                   {HORIZONS.map((item) => {
                     const isActive = item.years === years;
@@ -168,15 +168,14 @@ export default function SavingsCalculatorSection() {
                         role="tab"
                         aria-selected={isActive}
                         onClick={() => setYears(item.years)}
-                        className={`relative rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${
-                          isActive ? 'text-[#12100B]' : 'text-white/60 hover:text-white'
-                        }`}
+                        className={`relative rounded-full px-3 py-1 text-[11px] font-semibold transition-colors ${isActive ? 'text-black' : 'text-white/60 hover:text-white'
+                          }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId={prefersReducedMotion ? undefined : 'savings-horizon-pill'}
                             transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                            className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500"
+                            className="absolute inset-0 z-0 rounded-full bg-white"
                           />
                         )}
                         <span className="relative z-10">{item.label}</span>
@@ -187,17 +186,17 @@ export default function SavingsCalculatorSection() {
               </div>
 
               {/* Hero Cumulative Savings Display */}
-              <div className="mt-7 rounded-2xl border border-emerald-400/25 bg-gradient-to-br from-emerald-500/[0.14] via-emerald-500/[0.04] to-transparent p-6">
+              <div className="mt-7 rounded-2xl border border-white/25 bg-gradient-to-br from-white/[0.12] via-white/[0.04] to-transparent p-6">
                 <div className="flex items-center justify-between gap-2">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-emerald-300">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-300">
                     Total Saved ({years} {years === 1 ? 'Year' : 'Years'})
                   </p>
-                  <span className="rounded-full border border-emerald-400/35 bg-emerald-400/15 px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-emerald-300">
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold tabular-nums text-black">
                     +{formatINR(calc.monthlySavings)}/mo
                   </span>
                 </div>
 
-                <p className="mt-3 font-display text-[clamp(2.4rem,4.5vw,3.4rem)] font-bold leading-none tabular-nums tracking-[-0.04em] text-[#FDFBF7]">
+                <p className="mt-3 font-display text-[clamp(2.4rem,4.5vw,3.4rem)] font-bold leading-none tabular-nums tracking-[-0.04em] text-white">
                   {formatINR(calc.totalSavings)}
                 </p>
 
@@ -215,25 +214,25 @@ export default function SavingsCalculatorSection() {
                 <div>
                   <div className="mb-1.5 flex justify-between text-[12px]">
                     <span className="text-white/65">Petrol Scooter</span>
-                    <span className="font-display font-semibold tabular-nums text-[#E88D72]">
+                    <span className="font-display font-semibold tabular-nums text-neutral-400">
                       ₹{calc.petrolPerKm} / km
                     </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-white/10">
-                    <div className="h-full w-full rounded-full bg-gradient-to-r from-[#C85A5A] to-[#E88D72]" />
+                    <div className="h-full w-full rounded-full bg-gradient-to-r from-neutral-600 to-neutral-400" />
                   </div>
                 </div>
 
                 <div>
                   <div className="mb-1.5 flex justify-between text-[12px]">
-                    <span className="font-medium text-[#FDFBF7]">OLA Electric</span>
-                    <span className="font-display font-semibold tabular-nums text-emerald-300">
+                    <span className="font-medium text-white">OLA Electric</span>
+                    <span className="font-display font-semibold tabular-nums text-white">
                       ₹{calc.evPerKm} / km
                     </span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-white/10">
                     <div
-                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300 shadow-glow-soft transition-all duration-500"
+                      className="h-full rounded-full bg-gradient-to-r from-neutral-300 to-white shadow-glow-soft transition-all duration-500"
                       style={{ width: `${calc.evBarRatio}%` }}
                     />
                   </div>
@@ -248,7 +247,7 @@ export default function SavingsCalculatorSection() {
               <a
                 href="/contact"
                 onClick={(e) => navigateToSection('contact', e)}
-                className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-gold-300 transition-colors hover:text-gold-200"
+                className="inline-flex items-center gap-1.5 text-[12px] font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:text-neutral-300"
               >
                 <span>Talk to Experts</span>
                 <ArrowUpRight size={14} strokeWidth={2.2} />
@@ -270,11 +269,11 @@ export default function SavingsCalculatorSection() {
                 <div>
                   <label
                     htmlFor="daily-distance-slider"
-                    className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300"
+                    className="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-300"
                   >
                     Daily Commute Distance
                   </label>
-                  <p className="mt-1 font-display text-3xl font-bold tabular-nums text-[#FDFBF7]">
+                  <p className="mt-1 font-display text-3xl font-bold tabular-nums text-white">
                     {dailyKm} <span className="text-base font-medium text-white/50">km / day</span>
                     <span className="ml-3 text-sm font-normal text-white/40">
                       ({(dailyKm * 30).toLocaleString('en-IN')} km/mo)
@@ -289,11 +288,10 @@ export default function SavingsCalculatorSection() {
                       key={km}
                       type="button"
                       onClick={() => setDailyKm(km)}
-                      className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold tabular-nums transition-all ${
-                        dailyKm === km
-                          ? 'border-gold-400 bg-gold-400 text-[#12100B]'
-                          : 'border-white/12 bg-white/[0.03] text-white/60 hover:border-white/25 hover:text-white'
-                      }`}
+                      className={`rounded-full border px-3 py-1.5 text-[11px] font-semibold tabular-nums transition-all ${dailyKm === km
+                          ? 'border-white bg-white text-black'
+                          : 'border-white/15 bg-white/[0.03] text-white/65 hover:border-white/40 hover:text-white'
+                        }`}
                     >
                       {km} km
                     </button>
@@ -312,7 +310,7 @@ export default function SavingsCalculatorSection() {
                   onChange={(e) => setDailyKm(Number(e.target.value))}
                   className="savings-slider w-full cursor-pointer"
                   style={{
-                    background: `linear-gradient(to right, #D9B368 0%, #C9A05C ${sliderPct}%, rgba(255,255,255,0.12) ${sliderPct}%, rgba(255,255,255,0.12) 100%)`,
+                    background: `linear-gradient(to right, #FFFFFF 0%, #D4D4D8 ${sliderPct}%, rgba(255,255,255,0.14) ${sliderPct}%, rgba(255,255,255,0.14) 100%)`,
                   }}
                 />
               </div>
@@ -363,45 +361,45 @@ export default function SavingsCalculatorSection() {
                         </div>
 
                         <div
-                          className="w-full rounded-t-lg bg-gradient-to-t from-[#B84A4A] to-[#E07A5F] transition-all duration-300 ease-editorial"
+                          className="w-full rounded-t-lg bg-gradient-to-t from-neutral-600 to-neutral-400 transition-all duration-300 ease-editorial"
                           style={{ height: pct(calc.iceRunning) }}
                           title={`Petrol Running Cost: ${formatINR(calc.iceRunning)}`}
                         />
                         <div
-                          className="w-full bg-gold-500/80 transition-all duration-300 ease-editorial"
+                          className="w-full bg-neutral-700 transition-all duration-300 ease-editorial"
                           style={{ height: pct(calc.iceMaint) }}
                           title={`Service & Maintenance: ${formatINR(calc.iceMaint)}`}
                         />
                         <div
-                          className="w-full border-t border-white/10 bg-[#1B1E24] transition-all duration-300 ease-editorial"
+                          className="w-full border-t border-white/10 bg-[#18181B] transition-all duration-300 ease-editorial"
                           style={{ height: pct(calc.iceFixed) }}
                           title={`Fixed Ownership Cost: ${formatINR(calc.iceFixed)}`}
                         />
                       </div>
 
-                      {/* Bar 2: OLA Electric + Glowing Savings Block */}
+                      {/* Bar 2: OLA Electric + Crisp White Savings Block */}
                       <div className="group relative flex h-full w-16 flex-col justify-end sm:w-24 md:w-32">
                         <div
                           style={{ bottom: `calc(${pct(calc.evTotal + calc.monthlySavings)} + 8px)` }}
                           className="pointer-events-none absolute inset-x-0 text-center transition-all duration-300"
                         >
-                          <span className="inline-block whitespace-nowrap rounded-full border border-emerald-400/40 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold tabular-nums text-emerald-300 sm:px-2.5 sm:text-[10.5px]">
+                          <span className="inline-block whitespace-nowrap rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold tabular-nums text-black sm:px-2.5 sm:text-[10.5px]">
                             Save {formatINR(calc.monthlySavings)}
                           </span>
                         </div>
 
                         <div
-                          className="w-full rounded-t-lg bg-gradient-to-t from-emerald-600 via-emerald-500 to-emerald-300 shadow-[0_0_28px_-6px_rgba(16,185,129,0.5)] transition-all duration-300 ease-editorial"
+                          className="w-full rounded-t-lg bg-gradient-to-t from-neutral-200 via-white to-white shadow-[0_0_28px_-6px_rgba(255,255,255,0.45)] transition-all duration-300 ease-editorial"
                           style={{ height: pct(calc.monthlySavings) }}
                           title={`Monthly Money Saved: ${formatINR(calc.monthlySavings)}`}
                         />
                         <div
-                          className="w-full bg-gold-300 transition-all duration-300 ease-editorial"
+                          className="w-full bg-neutral-500 transition-all duration-300 ease-editorial"
                           style={{ height: pct(calc.evRunning) }}
                           title={`Electricity Cost: ${formatINR(calc.evRunning)}`}
                         />
                         <div
-                          className="w-full border-t border-white/10 bg-[#1B1E24] transition-all duration-300 ease-editorial"
+                          className="w-full border-t border-white/10 bg-[#18181B] transition-all duration-300 ease-editorial"
                           style={{ height: pct(calc.evFixed) }}
                           title={`Fixed Ownership Cost: ${formatINR(calc.evFixed)}`}
                         />
@@ -418,8 +416,8 @@ export default function SavingsCalculatorSection() {
                       </p>
                     </div>
                     <div className="w-24 sm:w-32">
-                      <p className="text-[12.5px] font-semibold text-[#FDFBF7] sm:text-[13px]">OLA Electric</p>
-                      <p className="text-[10px] tabular-nums text-emerald-300">
+                      <p className="text-[12.5px] font-semibold text-white sm:text-[13px]">OLA Electric</p>
+                      <p className="text-[10px] tabular-nums text-neutral-300">
                         Power {formatINR(calc.evRunning)}/mo
                       </p>
                     </div>
@@ -427,26 +425,26 @@ export default function SavingsCalculatorSection() {
                 </div>
               </div>
 
-              {/* Cohesive Color Legend */}
+              {/* Cohesive Monochrome Legend */}
               <div className="mt-7 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 border-t border-white/10 pt-5 text-[11px] text-white/65 sm:gap-x-6 sm:text-[11.5px]">
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full border border-white/25 bg-[#1B1E24]" />
+                  <span className="h-2.5 w-2.5 rounded-full border border-white/25 bg-[#18181B]" />
                   Fixed cost
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-gold-500/80" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-700" />
                   Maintenance
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#E07A5F]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-400" />
                   Petrol cost
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="h-2.5 w-2.5 rounded-full bg-gold-300" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-neutral-500" />
                   EV power
                 </span>
-                <span className="inline-flex items-center gap-2 font-medium text-emerald-300">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span className="inline-flex items-center gap-2 font-medium text-white">
+                  <span className="h-2.5 w-2.5 rounded-full bg-white" />
                   Money saved
                 </span>
               </div>
@@ -463,11 +461,11 @@ export default function SavingsCalculatorSection() {
           className="card mt-6 p-4 sm:p-6 lg:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
-            <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-gold-300">
+            <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.22em] text-white">
               <Gauge size={13} />
               Live Commute Instrument Cluster
             </span>
-            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] tabular-nums text-white/55">
+            <span className="rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] tabular-nums text-white/60">
               {dailyKm} km/day · {years} {years === 1 ? 'Year' : 'Years'} Horizon
             </span>
           </div>
@@ -504,7 +502,7 @@ export default function SavingsCalculatorSection() {
               value={calc.co2SavedKg}
               unit="kg"
               formatLocale
-              accent="emerald"
+              accent="silver"
               label="CO₂ Avoided"
               sublabel="Tailpipe emissions saved"
               ratio={Math.min(0.98, Math.max(0.08, calc.co2SavedKg / 10050))}

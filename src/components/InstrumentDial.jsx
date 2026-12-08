@@ -7,23 +7,23 @@ const SWEEP_SPAN = 260; // total arc degrees (-220 -> +40)
 const TICK_COUNT = 36;
 
 const ACCENT_PALETTES = {
-  gold: {
-    stops: ['#F6E9CF', '#D9B368', '#A87F41'],
-    needle: '#E4C988',
-    tail: 'rgba(217, 179, 104, 0.45)',
-    pivot: '#D9B368',
-    majorTick: 'rgba(217, 179, 104, 0.72)',
-    unitText: 'text-gold-300',
-    hoverBorder: 'hover:border-gold-400/35',
+  white: {
+    stops: ['#FFFFFF', '#D4D4D8', '#71717A'],
+    needle: '#FFFFFF',
+    tail: 'rgba(255, 255, 255, 0.45)',
+    pivot: '#FFFFFF',
+    majorTick: 'rgba(255, 255, 255, 0.8)',
+    unitText: 'text-neutral-300',
+    hoverBorder: 'hover:border-white/40',
   },
-  emerald: {
-    stops: ['#D1FAE5', '#34D399', '#059669'],
-    needle: '#6EE7B7',
-    tail: 'rgba(52, 211, 153, 0.45)',
-    pivot: '#34D399',
-    majorTick: 'rgba(52, 211, 153, 0.72)',
-    unitText: 'text-emerald-300',
-    hoverBorder: 'hover:border-emerald-400/35',
+  silver: {
+    stops: ['#FFFFFF', '#E4E4E7', '#A1A1AA'],
+    needle: '#F4F4F5',
+    tail: 'rgba(255, 255, 255, 0.4)',
+    pivot: '#E4E4E7',
+    majorTick: 'rgba(255, 255, 255, 0.72)',
+    unitText: 'text-white',
+    hoverBorder: 'hover:border-white/45',
   },
 };
 
@@ -50,7 +50,7 @@ export default function InstrumentDial({
   sublabel,
   ratio = 0.85,
   delay = 0,
-  accent = 'gold',
+  accent = 'white',
   formatLocale = false,
 }) {
   const prefersReducedMotion = useReducedMotion();
@@ -58,7 +58,7 @@ export default function InstrumentDial({
   const isInView = useInView(containerRef, { once: true, amount: 0.2 });
   const rawId = useId();
   const gradId = `dial-grad-${rawId.replace(/:/g, '')}`;
-  const palette = ACCENT_PALETTES[accent] || ACCENT_PALETTES.gold;
+  const palette = ACCENT_PALETTES[accent] || ACCENT_PALETTES.white;
 
   const clampedRatio = Math.max(0.05, Math.min(1, ratio));
   const targetAngle = isInView || prefersReducedMotion
@@ -161,7 +161,7 @@ export default function InstrumentDial({
             cy={cy}
             r={64}
             fill="none"
-            stroke="rgba(237, 232, 224, 0.08)"
+            stroke="rgba(255, 255, 255, 0.1)"
             strokeWidth="0.75"
           />
 
@@ -183,8 +183,8 @@ export default function InstrumentDial({
                   activeTick
                     ? isMajor
                       ? palette.majorTick
-                      : 'rgba(237, 232, 224, 0.25)'
-                    : 'rgba(237, 232, 224, 0.1)'
+                      : 'rgba(255, 255, 255, 0.32)'
+                    : 'rgba(255, 255, 255, 0.1)'
                 }
                 strokeWidth={isMajor ? '1.1' : '0.75'}
                 strokeLinecap="round"
@@ -240,14 +240,14 @@ export default function InstrumentDial({
           </motion.g>
 
           {/* Center pivot jewel */}
-          <circle cx={cx} cy={cy} r="4.5" fill="#0B0B0C" stroke={palette.pivot} strokeWidth="1.2" />
-          <circle cx={cx} cy={cy} r="1.6" fill="#FDFBF7" />
+          <circle cx={cx} cy={cy} r="4.5" fill="#000000" stroke={palette.pivot} strokeWidth="1.2" />
+          <circle cx={cx} cy={cy} r="1.6" fill="#FFFFFF" />
         </svg>
 
         {/* Bottom-Center Numeric Readout inside dial mouth */}
         <div className="pointer-events-none absolute inset-x-0 bottom-1.5 flex flex-col items-center leading-none">
           <div className="flex items-baseline gap-0.5 whitespace-nowrap">
-            <span className={`font-display font-bold tabular-nums tracking-[-0.03em] text-[#FDFBF7] ${valueSizeClass}`}>
+            <span className={`font-display font-bold tabular-nums tracking-[-0.03em] text-white ${valueSizeClass}`}>
               {formattedStat}
             </span>
             {unit && (

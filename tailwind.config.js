@@ -4,19 +4,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#060606',
-        surface: '#0B0B0C',
-        ivory: '#EDE8E0',
-        rosegold: '#C9A05C',
-        gold: {
-          50: '#FBF5E9',
-          100: '#F6E9CF',
-          200: '#EEDCAE',
-          300: '#E4C988',
-          400: '#D9B368',
-          500: '#C9A05C',
-          600: '#A87F41',
-          700: '#85612F',
+        obsidian: '#000000',
+        surface: '#0A0A0A',
+        ivory: '#FFFFFF',
+        monochrome: {
+          50: '#FFFFFF',
+          100: '#F4F4F5',
+          200: '#E4E4E7',
+          300: '#D4D4D8',
+          400: '#A1A1AA',
+          500: '#71717A',
+          600: '#52525B',
+          700: '#3F3F46',
         },
       },
       fontFamily: {
@@ -28,10 +27,10 @@ export default {
         editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
       boxShadow: {
-        'glow-gold': '0 0 40px -12px rgba(201, 160, 92, 0.55)',
-        'glow-soft': '0 20px 60px -30px rgba(201, 160, 92, 0.45)',
-        'card': '0 30px 60px -40px rgba(0, 0, 0, 0.9)',
-        'card-hover': '0 40px 80px -40px rgba(0, 0, 0, 0.95)',
+        'glow-white': '0 0 38px -10px rgba(255, 255, 255, 0.42)',
+        'glow-soft': '0 20px 60px -28px rgba(255, 255, 255, 0.25)',
+        'card': '0 30px 60px -40px rgba(0, 0, 0, 0.95)',
+        'card-hover': '0 40px 80px -40px rgba(0, 0, 0, 1)',
       },
       keyframes: {
         shimmer: {

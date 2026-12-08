@@ -70,7 +70,7 @@ export default function ContactSection({ selectedEdition }) {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-white/[0.07] bg-gradient-to-b from-[#0B0B0C] to-[#060606] py-20 md:py-36"
+      className="relative overflow-hidden border-t border-white/[0.07] bg-gradient-to-b from-[#080808] to-black py-20 md:py-36"
     >
       <div className="ambient-glow pointer-events-none absolute inset-0" />
 
@@ -95,16 +95,16 @@ export default function ContactSection({ selectedEdition }) {
               {CONTACT_METHODS.map(({ icon: Icon, label, primary, secondary }) => (
                 <div
                   key={label}
-                  className="group card flex items-start gap-4 p-5 transition-all duration-500 hover:border-gold-400/40"
+                  className="group card flex items-start gap-4 p-5 transition-all duration-500 hover:border-white/40"
                 >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-gold-400/30 bg-gold-400/10 text-gold-300 transition-colors duration-500 group-hover:bg-gold-400 group-hover:text-[#12100B]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/25 bg-white/10 text-white transition-colors duration-500 group-hover:bg-white group-hover:text-black">
                     <Icon size={17} strokeWidth={1.75} />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-400">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-400">
                       {label}
                     </p>
-                    <p className="mt-1.5 break-words text-[15px] font-medium text-[#FDFBF7]">
+                    <p className="mt-1.5 break-words text-[15px] font-medium text-white">
                       {primary}
                     </p>
                     <p className="mt-1 break-words text-[14px] leading-relaxed text-white/50">
@@ -131,20 +131,20 @@ export default function ContactSection({ selectedEdition }) {
                 transition={{ duration: 0.6, ease: EDITORIAL_EASE }}
                 className="card p-5 sm:p-10"
               >
-                <span className="grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-gold-300 to-gold-500 text-[#12100B] shadow-glow-gold">
+                <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-black shadow-glow-white">
                   <CheckCircle2 size={26} strokeWidth={2} />
                 </span>
                 <p className="eyebrow mt-7">Reservation recorded</p>
-                <h3 className="mt-4 break-words font-display text-2xl font-semibold tracking-[-0.03em] text-[#FDFBF7] sm:text-3xl">
+                <h3 className="mt-4 break-words font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
                   Thank you, {formData.name}.
                 </h3>
                 <p className="mt-4 break-words text-[15px] leading-relaxed text-white/65">
                   Your private inquiry for the{' '}
-                  <span className="font-medium text-gold-300">
+                  <span className="font-medium text-white">
                     {formData.edition.trim() || 'OLA Flagship'}
                   </span>{' '}
                   edition has been noted. A studio specialist will reach out to{' '}
-                  <span className="font-medium text-gold-300">{formData.email}</span> to
+                  <span className="font-medium text-white">{formData.email}</span> to
                   confirm your viewing window.
                 </p>
                 <button
@@ -163,7 +163,7 @@ export default function ContactSection({ selectedEdition }) {
                 className="card p-4 sm:p-9"
               >
                 <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-5 sm:mb-7">
-                  <h3 className="font-display text-lg font-semibold text-[#FDFBF7]">
+                  <h3 className="font-display text-lg font-semibold text-white">
                     Reserve your session
                   </h3>
                   <span className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-white/50">
@@ -280,7 +280,7 @@ export default function ContactSection({ selectedEdition }) {
                   </span>
                   <button
                     type="submit"
-                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#12100B] shadow-glow-soft transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glow-gold"
+                    className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.15em] text-black shadow-glow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-200 hover:shadow-glow-white"
                   >
                     <span>Request Ride</span>
                     <ArrowUpRight size={14} strokeWidth={2.4} />

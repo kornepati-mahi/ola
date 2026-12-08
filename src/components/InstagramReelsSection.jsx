@@ -51,14 +51,14 @@ export default function InstagramReelsSection() {
     <section
       id="community"
       aria-label="OLA Electric on Instagram"
-      className="relative overflow-hidden bg-[#060606] py-16 md:py-24"
+      className="relative overflow-hidden bg-black py-16 md:py-24"
     >
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(50% 45% at 50% 20%, rgba(221, 42, 123, 0.07), rgba(201, 160, 92, 0.05) 48%, transparent 78%)',
+            'radial-gradient(50% 45% at 50% 20%, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02) 48%, transparent 78%)',
         }}
       />
 
@@ -78,22 +78,22 @@ export default function InstagramReelsSection() {
               rel="noopener noreferrer"
               className="group flex min-w-0 items-center gap-3.5 focus-visible:outline-none sm:gap-4"
             >
-              {/* Instagram gradient ring around OLA monogram */}
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] p-[2.5px] shadow-[0_10px_28px_-8px_rgba(221,42,123,0.5)] transition-transform duration-300 group-hover:scale-105">
-                <span className="grid h-full w-full place-items-center rounded-full border border-[#0B0B0C] bg-[#0B0B0C] font-display text-sm font-bold tracking-[0.06em] text-gold-300">
+              {/* Monochrome ring around OLA monogram */}
+              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-gradient-to-tr from-white via-neutral-300 to-neutral-500 p-[2px] shadow-glow-soft transition-transform duration-300 group-hover:scale-105">
+                <span className="grid h-full w-full place-items-center rounded-full border border-black bg-black font-display text-sm font-bold tracking-[0.06em] text-white">
                   OLA
                 </span>
               </span>
 
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-display text-lg font-semibold tracking-[-0.02em] text-[#FDFBF7] transition-colors group-hover:text-gold-300 sm:text-xl">
+                  <span className="font-display text-lg font-semibold tracking-[-0.02em] text-white transition-colors group-hover:text-neutral-300 sm:text-xl">
                     olaelectric
                   </span>
                   <BadgeCheck
                     size={16}
                     aria-hidden="true"
-                    className="shrink-0 text-[#3897F0]"
+                    className="shrink-0 text-white"
                   />
                 </div>
                 <p className="text-[12px] font-medium text-white/45">
@@ -111,7 +111,7 @@ export default function InstagramReelsSection() {
                 href={INSTAGRAM_PROFILE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#F58529] via-[#DD2A7B] to-[#8134AF] px-5 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-white shadow-[0_12px_30px_-10px_rgba(221,42,123,0.7)] transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-black shadow-glow-soft transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-200 hover:shadow-glow-white"
               >
                 <Instagram size={15} strokeWidth={2.2} />
                 <span>Follow</span>
@@ -121,7 +121,7 @@ export default function InstagramReelsSection() {
                 href={INSTAGRAM_REELS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-[#FDFBF7] transition-all duration-300 hover:-translate-y-0.5 hover:border-gold-400/60 hover:bg-white/[0.08] hover:text-gold-300"
+                className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.04] px-5 py-2.5 text-[12px] font-semibold tracking-[0.06em] text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/[0.09]"
               >
                 <Play size={12} className="fill-current" />
                 <span>View Reels</span>
@@ -142,7 +142,7 @@ export default function InstagramReelsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.65, delay: idx * 0.06, ease: EDITORIAL_EASE }}
-                className="group relative mx-auto block aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#08080A] transition-all duration-500 ease-editorial hover:-translate-y-1 hover:border-gold-400/55 hover:shadow-glow-soft sm:aspect-[9/13] sm:max-w-none"
+                className="group relative mx-auto block aspect-[4/5] w-full max-w-[340px] overflow-hidden rounded-2xl border border-white/[0.1] bg-[#080808] transition-all duration-500 ease-editorial hover:-translate-y-1 hover:border-white/50 hover:shadow-glow-soft sm:aspect-[9/13] sm:max-w-none"
               >
                 <img
                   src={reel.image}
@@ -154,16 +154,16 @@ export default function InstagramReelsSection() {
                 {/* Top + Bottom Legibility Gradients */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-[#050506]/95"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/95"
                 />
 
                 {/* Top Reel Indicator & Duration */}
                 <div className="absolute inset-x-3.5 top-3.5 flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#FDFBF7] backdrop-blur-md">
-                    <Play size={9} className="fill-current text-gold-300" />
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md">
+                    <Play size={9} className="fill-current text-white" />
                     {reel.badge}
                   </span>
-                  <span className="rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[10px] font-semibold tabular-nums text-white/90 backdrop-blur-md">
+                  <span className="rounded-full border border-white/15 bg-black/65 px-2.5 py-1 text-[10px] font-semibold tabular-nums text-white/90 backdrop-blur-md">
                     {reel.duration}
                   </span>
                 </div>
@@ -173,20 +173,20 @@ export default function InstagramReelsSection() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 grid place-items-center"
                 >
-                  <span className="grid h-12 w-12 place-items-center rounded-full bg-white/95 text-[#0B0B0C] shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-all duration-300 group-hover:scale-110 group-hover:bg-gold-200">
+                  <span className="grid h-12 w-12 place-items-center rounded-full bg-white text-black shadow-[0_14px_34px_rgba(0,0,0,0.65)] transition-all duration-300 group-hover:scale-110 group-hover:bg-neutral-200">
                     <Play size={18} className="ml-0.5 fill-current" />
                   </span>
                 </div>
 
                 {/* Bottom Caption & Redirect Hint */}
                 <div className="absolute inset-x-4 bottom-4 text-left">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-300">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-neutral-300">
                     {reel.category}
                   </p>
-                  <h3 className="mt-1 font-display text-[15px] font-semibold leading-snug text-[#FDFBF7]">
+                  <h3 className="mt-1 font-display text-[15px] font-semibold leading-snug text-white">
                     {reel.title}
                   </h3>
-                  <span className="mt-2 inline-flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-gold-200 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className="mt-2 inline-flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                     <span>Watch Reel</span>
                     <ArrowUpRight size={12} />
                   </span>
@@ -198,14 +198,14 @@ export default function InstagramReelsSection() {
           {/* Bottom Community Note & Primary Profile Button */}
           <div className="mt-8 flex flex-col items-center gap-4 border-t border-white/[0.08] pt-7 text-center">
             <p className="inline-flex flex-wrap items-center justify-center gap-2 text-[13px] text-white/55">
-              <Instagram size={14} className="shrink-0 text-[#DD2A7B]" />
+              <Instagram size={14} className="shrink-0 text-white" />
               <span>
                 Enjoying our showcase? Follow{' '}
                 <a
                   href={INSTAGRAM_PROFILE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-medium text-[#FDFBF7] underline decoration-white/25 underline-offset-4 transition-colors hover:text-gold-300 hover:decoration-gold-300"
+                  className="font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:text-neutral-300 hover:decoration-white"
                 >
                   @olaelectric
                 </a>{' '}

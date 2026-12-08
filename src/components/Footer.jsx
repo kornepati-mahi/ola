@@ -12,7 +12,7 @@ const SOCIALS = [
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.07] bg-[#060606] pt-20">
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-black pt-20">
       <div className="ambient-glow pointer-events-none absolute inset-0 opacity-60" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
@@ -20,14 +20,14 @@ export default function Footer() {
           {/* Brand */}
           <div className="md:col-span-5">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-gold-300 to-gold-600 font-display text-sm font-bold text-[#12100B] shadow-glow-soft">
+              <span className="grid h-10 w-10 place-items-center rounded-full bg-white font-display text-sm font-bold text-black shadow-glow-soft">
                 O
               </span>
               <span className="flex flex-col leading-none">
-                <span className="font-display text-xl font-semibold tracking-[0.12em] text-[#FDFBF7]">
+                <span className="font-display text-xl font-semibold tracking-[0.12em] text-white">
                   OLA
                 </span>
-                <span className="mt-1 text-[9px] uppercase tracking-[0.3em] text-gold-400">
+                <span className="mt-1 text-[9px] uppercase tracking-[0.3em] text-neutral-400">
                   Electric Studio
                 </span>
               </span>
@@ -44,7 +44,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.03] text-white/55 transition-all duration-500 hover:-translate-y-0.5 hover:border-gold-400/60 hover:text-gold-300"
+                  className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] text-white/65 transition-all duration-500 hover:-translate-y-0.5 hover:border-white/70 hover:bg-white hover:text-black"
                 >
                   <Icon size={16} strokeWidth={1.6} />
                 </a>
@@ -63,7 +63,7 @@ export default function Footer() {
                   key={link.id}
                   href={link.href}
                   onClick={(e) => navigateToSection(link.id, e)}
-                  className="group inline-flex w-fit items-center gap-2 text-[15px] text-white/65 transition-colors hover:text-gold-300"
+                  className="group inline-flex w-fit items-center gap-2 text-[15px] text-white/65 transition-colors hover:text-white"
                 >
                   <span className="text-[10px] tabular-nums text-white/25">
                     0{idx + 1}
@@ -84,7 +84,7 @@ export default function Footer() {
               Flagship Studio
             </h4>
             <div className="mt-5 space-y-3 text-[15px] text-white/65">
-              <p className="font-medium text-[#FDFBF7]">{STUDIO_CONTACT.city}</p>
+              <p className="font-medium text-white">{STUDIO_CONTACT.city}</p>
               <p className="text-white/50">{STUDIO_CONTACT.address}</p>
               <p className="text-white/50">{STUDIO_CONTACT.hours}</p>
               <a
@@ -107,8 +107,8 @@ export default function Footer() {
               fontSize={187}
               letterSpacing={-0.05}
               align="center"
-              color="rgba(237, 232, 224, 0.24)"
-              accentColor="#D9B368"
+              color="rgba(255, 255, 255, 0.22)"
+              accentColor="#FFFFFF"
               reveal="letter"
               dashLength={4}
               dashGap={2}
@@ -133,7 +133,7 @@ export default function Footer() {
             <a
               href="/"
               onClick={(e) => navigateToSection('home', e)}
-              className="text-[12px] font-medium text-gold-400 hover:text-gold-200"
+              className="text-[12px] font-medium text-white/80 hover:text-white"
             >
               Back to top ↑
             </a>

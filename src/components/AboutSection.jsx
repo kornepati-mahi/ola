@@ -15,10 +15,10 @@ const RIDE_MODES = [
     rangeLabel: '195 km',
     speedLabel: '45 km/h',
     sprint: '4.8 s',
-    frameRange: [49, 95], // Emerald Green frames 0050–0096
+    frameRange: [48, 86], // Emerald Green frames 0049–0087
     framesPerSecond: 14, // Calm, relaxed cruise speed
     fallbackImage: '/frames/frame-0075.jpg',
-    aura: 'rgba(20, 89, 60, 0.32)',
+    aura: 'rgba(255, 255, 255, 0.08)',
   },
   {
     id: 'normal',
@@ -28,10 +28,10 @@ const RIDE_MODES = [
     rangeLabel: '155 km',
     speedLabel: '85 km/h',
     sprint: '3.6 s',
-    frameRange: [96, 143], // Pearl White frames 0097–0144
+    frameRange: [87, 157], // Pearl White frames 0088–0158
     framesPerSecond: 20, // Smooth balanced daily pace
     fallbackImage: '/frames/frame-0144.jpg',
-    aura: 'rgba(237, 232, 224, 0.16)',
+    aura: 'rgba(255, 255, 255, 0.1)',
   },
   {
     id: 'sport',
@@ -41,10 +41,10 @@ const RIDE_MODES = [
     rangeLabel: '125 km',
     speedLabel: '105 km/h',
     sprint: '3.0 s',
-    frameRange: [144, 191], // Deep Ocean Blue frames 0145–0192
+    frameRange: [158, 189], // Deep Ocean Blue frames 0159–0190
     framesPerSecond: 26, // Dynamic agile motion
-    fallbackImage: '/frames/frame-0192.jpg',
-    aura: 'rgba(15, 76, 117, 0.36)',
+    fallbackImage: '/frames/frame-0190.jpg',
+    aura: 'rgba(255, 255, 255, 0.08)',
   },
   {
     id: 'hyper',
@@ -54,10 +54,10 @@ const RIDE_MODES = [
     rangeLabel: '110 km',
     speedLabel: '120 km/h',
     sprint: '2.6 s',
-    frameRange: [0, 48], // Crimson Red frames 0001–0049
+    frameRange: [0, 47], // Crimson Red frames 0001–0048
     framesPerSecond: 32, // High-tempo velocity motion
     fallbackImage: '/frames/frame-0001.jpg',
-    aura: 'rgba(155, 28, 36, 0.34)',
+    aura: 'rgba(255, 255, 255, 0.11)',
   },
 ];
 
@@ -233,14 +233,14 @@ export default function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#060606] pt-14 pb-10 md:pt-16 md:pb-14"
+      className="relative overflow-hidden bg-black pt-14 pb-10 md:pt-16 md:pb-14"
     >
       {/* Subtle Dynamic Mode Aura */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-all duration-700"
         style={{
-          background: `radial-gradient(55% 50% at 50% 55%, ${activeMode.aura}, rgba(201, 160, 92, 0.04) 55%, transparent 80%)`,
+          background: `radial-gradient(55% 50% at 50% 55%, ${activeMode.aura}, rgba(255, 255, 255, 0.02) 55%, transparent 80%)`,
         }}
       />
 
@@ -255,18 +255,18 @@ export default function AboutSection() {
         <div className="inline-flex items-center gap-3">
           <span
             aria-hidden="true"
-            className="h-[1px] w-8 bg-gradient-to-r from-transparent to-gold-400/80"
+            className="h-[1px] w-8 bg-gradient-to-r from-transparent to-white/75"
           />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-300">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-neutral-300">
             01 · Ride Architecture
           </span>
           <span
             aria-hidden="true"
-            className="h-[1px] w-8 bg-gradient-to-l from-transparent to-gold-400/80"
+            className="h-[1px] w-8 bg-gradient-to-l from-transparent to-white/75"
           />
         </div>
 
-        <h2 className="mt-5 font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-[#FDFBF7]">
+        <h2 className="mt-5 font-display text-[clamp(2.4rem,5.2vw,4.35rem)] font-semibold leading-[1.02] tracking-[-0.04em] text-white">
           Four electric <span className="gradient-text">ride modes.</span>
         </h2>
 
@@ -276,7 +276,7 @@ export default function AboutSection() {
 
         <div
           aria-hidden="true"
-          className="mx-auto mt-6 h-[1px] w-24 bg-gradient-to-r from-transparent via-gold-400/60 to-transparent"
+          className="mx-auto mt-6 h-[1px] w-24 bg-gradient-to-r from-transparent via-white/50 to-transparent"
         />
       </motion.div>
 
@@ -284,7 +284,7 @@ export default function AboutSection() {
       <div className="relative mt-6 w-full md:mt-8">
         <div
           ref={stageRef}
-          className="relative aspect-[16/10] min-h-[230px] w-full overflow-hidden bg-[#060606] sm:aspect-[16/9] sm:min-h-[340px]"
+          className="relative aspect-[16/10] min-h-[230px] w-full overflow-hidden bg-black sm:aspect-[16/9] sm:min-h-[340px]"
         >
           {/* Instant Static Frame before first bitmap paint or reduced-motion fallback */}
           <img
@@ -306,12 +306,12 @@ export default function AboutSection() {
           )}
 
           {/* Subtle Top & Bottom Studio Vignettes */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-[#060606] to-transparent" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-[#060606] via-[#060606]/70 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-12 bg-gradient-to-b from-black to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-36 bg-gradient-to-t from-black via-black/70 to-transparent" />
 
           {/* Desktop Compact Single Frosted Glass Control & Price Bar */}
           <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 hidden px-6 md:block md:bottom-8">
-            <div className="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-white/20 bg-black/55 py-2 pl-5 pr-2 shadow-[0_18px_50px_rgba(0,0,0,0.75)] backdrop-blur-2xl">
+            <div className="pointer-events-auto mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full border border-white/20 bg-black/65 py-2 pl-5 pr-2 shadow-[0_18px_50px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
               {/* Compact Variant + Price */}
               <AnimatePresence mode="wait">
                 <motion.div
@@ -326,12 +326,12 @@ export default function AboutSection() {
                     <p className="text-[11px] font-medium text-white/60">
                       {activeMode.edition}
                     </p>
-                    <p className="font-display text-lg font-bold tabular-nums leading-tight text-[#FDFBF7]">
+                    <p className="font-display text-lg font-bold tabular-nums leading-tight text-white">
                       {activeMode.price}
                     </p>
                   </div>
                   <span className="hidden h-7 w-[1px] bg-white/15 xl:block" />
-                  <p className="hidden text-[11px] font-medium tabular-nums text-gold-300 xl:block">
+                  <p className="hidden text-[11px] font-medium tabular-nums text-neutral-300 xl:block">
                     {activeMode.rangeLabel} · {activeMode.speedLabel} · {activeMode.sprint}
                   </p>
                 </motion.div>
@@ -341,7 +341,7 @@ export default function AboutSection() {
               <div
                 role="tablist"
                 aria-label="OLA Ride Modes"
-                className="flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1"
+                className="flex items-center gap-1 rounded-full border border-white/15 bg-white/[0.04] p-1"
               >
                 {RIDE_MODES.map((mode, idx) => {
                   const isActive = idx === modeIndex;
@@ -352,14 +352,14 @@ export default function AboutSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectMode(idx)}
-                      className={`relative rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${isActive ? 'text-[#12100B]' : 'text-white/70 hover:text-[#FDFBF7]'
+                      className={`relative rounded-full px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ${isActive ? 'text-black' : 'text-white/70 hover:text-white'
                         }`}
                     >
                       {isActive && (
                         <motion.span
                           layoutId={prefersReducedMotion ? undefined : 'about-compact-pill'}
                           transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-                          className="absolute inset-0 z-0 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500"
+                          className="absolute inset-0 z-0 rounded-full bg-white"
                         />
                       )}
                       <span className="relative z-10">{mode.label}</span>
@@ -372,7 +372,7 @@ export default function AboutSection() {
               <a
                 href="/contact"
                 onClick={(e) => navigateToSection('contact', e)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#12100B] transition-all hover:shadow-glow-soft"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-black transition-all hover:bg-neutral-200 hover:shadow-glow-soft"
               >
                 <span>Reserve</span>
                 <ArrowUpRight size={13} strokeWidth={2.4} />
@@ -398,7 +398,7 @@ export default function AboutSection() {
                   aria-selected={isActive}
                   onClick={() => handleSelectMode(idx)}
                   className={`rounded-full py-2 text-center text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${isActive
-                    ? 'bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 text-[#12100B]'
+                    ? 'bg-white text-black'
                     : 'text-white/70'
                     }`}
                 >
@@ -411,17 +411,17 @@ export default function AboutSection() {
           <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 backdrop-blur-xl sm:px-4 sm:py-3">
             <div className="min-w-0">
               <p className="truncate text-[11px] text-white/65">{activeMode.edition}</p>
-              <p className="font-display text-lg font-bold tabular-nums text-[#FDFBF7]">
+              <p className="font-display text-lg font-bold tabular-nums text-white">
                 {activeMode.price}
               </p>
-              <p className="text-[10px] font-medium text-gold-300">
+              <p className="text-[10px] font-medium text-neutral-300">
                 {activeMode.rangeLabel} · {activeMode.speedLabel} · {activeMode.sprint}
               </p>
             </div>
             <a
               href="/contact"
               onClick={(e) => navigateToSection('contact', e)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gradient-to-r from-gold-300 via-gold-400 to-gold-500 px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#12100B]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-black hover:bg-neutral-200"
             >
               <span>Reserve</span>
               <ArrowUpRight size={13} strokeWidth={2.4} />

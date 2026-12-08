@@ -44,14 +44,15 @@ export default function EditionsSection({ onJumpToChapter, onSelectEditionForBoo
   return (
     <section
       id="editions"
-      className="relative overflow-hidden bg-[#060606] py-20 md:py-28"
+      className="relative overflow-hidden bg-black py-20 md:py-28"
     >
-      {/* Dynamic Room Spotlight synced to selected lacquer color */}
+      {/* Dynamic Monochrome Room Spotlight */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 transition-all duration-700"
         style={{
-          background: `radial-gradient(56% 48% at 50% 42%, ${active.swatch}42, rgba(201, 160, 92, 0.05) 52%, transparent 78%)`,
+          background:
+            'radial-gradient(56% 48% at 50% 42%, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 52%, transparent 78%)',
         }}
       />
 
@@ -67,18 +68,18 @@ export default function EditionsSection({ onJumpToChapter, onSelectEditionForBoo
           <div className="inline-flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="h-[1px] w-8 bg-gradient-to-r from-transparent to-gold-400/80"
+              className="h-[1px] w-8 bg-gradient-to-r from-transparent to-white/75"
             />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-gold-300">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.26em] text-neutral-300">
               03 · Studio Finishes
             </span>
             <span
               aria-hidden="true"
-              className="h-[1px] w-8 bg-gradient-to-l from-transparent to-gold-400/80"
+              className="h-[1px] w-8 bg-gradient-to-l from-transparent to-white/75"
             />
           </div>
 
-          <h2 className="mt-4 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-[#FDFBF7]">
+          <h2 className="mt-4 font-display text-[clamp(2.3rem,4.8vw,4rem)] font-semibold leading-[1.03] tracking-[-0.035em] text-white">
             Four curated <span className="gradient-text">editions.</span>
           </h2>
 
@@ -125,7 +126,7 @@ export default function EditionsSection({ onJumpToChapter, onSelectEditionForBoo
             <div
               role="tablist"
               aria-label="Select studio finish"
-              className="inline-flex items-center gap-4 rounded-full border border-white/15 bg-[#0B0B0C]/85 px-5 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-xl"
+              className="inline-flex items-center gap-4 rounded-full border border-white/15 bg-black/85 px-5 py-3 shadow-[0_20px_50px_rgba(0,0,0,0.9)] backdrop-blur-xl"
             >
               {EDITIONS.map((edition, idx) => {
                 const isSelected = idx === selectedIndex;
@@ -138,7 +139,7 @@ export default function EditionsSection({ onJumpToChapter, onSelectEditionForBoo
                     aria-label={edition.name}
                     onClick={() => handleSelect(idx)}
                     className={`group relative h-8 w-8 rounded-full transition-all duration-300 sm:h-9 sm:w-9 ${isSelected
-                        ? 'scale-110 ring-2 ring-gold-300 ring-offset-[3px] ring-offset-[#0B0B0C]'
+                        ? 'scale-110 ring-2 ring-white ring-offset-[3px] ring-offset-black'
                         : 'opacity-75 hover:scale-105 hover:opacity-100'
                       }`}
                     style={{
@@ -170,10 +171,10 @@ export default function EditionsSection({ onJumpToChapter, onSelectEditionForBoo
                 transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
                 className="mt-6 max-w-xl"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-300">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-neutral-300">
                   {active.code} · {active.specs[1]?.value}
                 </p>
-                <h3 className="mt-1.5 font-display text-3xl font-semibold tracking-[-0.03em] text-[#FDFBF7] sm:text-4xl">
+                <h3 className="mt-1.5 font-display text-3xl font-semibold tracking-[-0.03em] text-white sm:text-4xl">
                   {active.name}
                 </h3>
                 <p className="mt-2.5 text-[14.5px] leading-relaxed text-white/60">
@@ -213,23 +214,23 @@ export default function EditionsSection({ onJumpToChapter, onSelectEditionForBoo
                 type="button"
                 onClick={() => handleSelect(idx)}
                 className={`group relative overflow-hidden rounded-2xl border text-left transition-all duration-500 ease-editorial ${isSelected
-                    ? '-translate-y-1 border-gold-400/60 bg-white/[0.05] shadow-glow-soft'
-                    : 'border-white/[0.08] bg-white/[0.02] opacity-70 hover:border-white/25 hover:opacity-100'
+                    ? '-translate-y-1 border-white/70 bg-white/[0.06] shadow-glow-soft'
+                    : 'border-white/[0.08] bg-white/[0.02] opacity-70 hover:border-white/30 hover:opacity-100'
                   }`}
               >
-                <div className="relative aspect-video w-full overflow-hidden bg-[#08080A]">
+                <div className="relative aspect-video w-full overflow-hidden bg-black">
                   <img
                     src={edition.frame}
                     alt={edition.name}
                     loading="lazy"
                     className="h-full w-full object-cover object-center contrast-[1.06] saturate-[1.05] transition-transform duration-700 ease-editorial group-hover:scale-105"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060606]/90 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
                 </div>
 
                 <div className="flex items-center justify-between gap-2 px-3 py-3 sm:px-4 sm:py-3.5">
                   <div className="min-w-0">
-                    <p className="truncate font-display text-sm font-semibold text-[#FDFBF7]">
+                    <p className="truncate font-display text-sm font-semibold text-white">
                       {edition.name}
                     </p>
                     <p className="truncate text-[10.5px] text-white/45">
