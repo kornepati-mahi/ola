@@ -14,6 +14,7 @@ import EditionsSection from './components/EditionsSection';
 import InstagramReelsSection from './components/InstagramReelsSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
+import FloatingSocialButtons from './components/FloatingSocialButtons';
 
 export default function App() {
   const heroSectionRef = useRef(null);
@@ -86,6 +87,7 @@ export default function App() {
         <ContactSection selectedEdition={selectedEdition} />
       </main>
       <Footer />
+      <FloatingSocialButtons />
     </div>
   );
 }

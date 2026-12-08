@@ -42,10 +42,10 @@ function ChapterOverlay({ chapter, scrollYProgress }) {
     >
       <div
         className={`mx-auto flex max-w-7xl flex-col ${isCentered
-            ? 'items-center text-center'
-            : isRight
-              ? 'items-center text-center md:items-end md:text-right'
-              : 'items-center text-center md:items-start md:text-left'
+          ? 'items-center text-center'
+          : isRight
+            ? 'items-center text-center md:items-end md:text-right'
+            : 'items-center text-center md:items-start md:text-left'
           }`}
       >
         <span className="eyebrow">{chapter.eyebrow}</span>
@@ -60,7 +60,7 @@ function ChapterOverlay({ chapter, scrollYProgress }) {
           </p>
         )}
 
-        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/65 sm:text-base">
+        <p className="mt-3 max-w-[210px] min-[375px]:max-w-[245px] text-[13.5px] leading-relaxed text-white/65 sm:mt-4 sm:max-w-xl sm:text-base">
           {chapter.body}
         </p>
       </div>

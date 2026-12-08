@@ -10,7 +10,7 @@
   html {
     background-color: #060606;
     color: #ede8e0;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Google Sans', system-ui, -apple-system, sans-serif;
     font-size: 16px;
     overflow-x: clip;
     scroll-behavior: smooth;
@@ -34,7 +34,7 @@
   h2,
   h3,
   h4 {
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Google Sans', system-ui, sans-serif;
     font-weight: 600;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -59,9 +59,10 @@
 }
 
 @layer components {
+
   /* ---------- Typography helpers ---------- */
   .font-editorial {
-    font-family: 'Space Grotesk', Georgia, serif;
+    font-family: 'Google Sans', system-ui, sans-serif;
   }
 
   .eyebrow {
@@ -74,7 +75,8 @@
   }
 
   .section-title {
-    @apply font-display text-[clamp(2rem,4.5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-[#FDFBF7];
+    @apply font-display font-semibold leading-[1.05] tracking-[-0.03em] text-[#FDFBF7];
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
   }
 
   .gradient-text {

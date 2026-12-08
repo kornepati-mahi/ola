@@ -20,9 +20,9 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        serif: ['"Space Grotesk"', 'Georgia', 'serif'],
-        sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['"Google Sans"', 'system-ui', 'sans-serif'],
+        serif: ['"Google Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Google Sans"', 'system-ui', '-apple-system', 'sans-serif'],
       },
       transitionTimingFunction: {
         editorial: 'cubic-bezier(0.16, 1, 0.3, 1)',

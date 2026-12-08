@@ -97,12 +97,12 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Interactive TechText Wordmark Band (matches 11rem / 187px Space Grotesk bold watermark scale) */}
+        {/* Interactive TechText Wordmark Band (matches 11rem / 187px Google Sans bold watermark scale) */}
         <div className="mt-14 border-t border-white/[0.07] pt-5 sm:mt-16 sm:pt-6">
           <div className="h-[100px] w-full sm:h-[180px] md:h-[235px]">
             <TechText
               text="OLA ELECTRIC"
-              fontFamily='"Space Grotesk", system-ui, sans-serif'
+              fontFamily='"Google Sans", system-ui, sans-serif'
               fontWeight={700}
               fontSize={187}
               letterSpacing={-0.05}
